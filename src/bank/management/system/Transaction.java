@@ -70,7 +70,7 @@ public class Transaction extends JFrame implements ActionListener {
     }
 
     Transaction() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        throw new UnsupportedOperationException("Not supported yet.");
     }
     public void actionPerformed(ActionEvent ae){
         if (ae.getSource()==exit){
@@ -84,7 +84,15 @@ public class Transaction extends JFrame implements ActionListener {
         } else if (ae.getSource()== fastcash){
             setVisible(false);
             new FastCash(pinnumber).setVisible(true);
-        }
+        }else if (ae.getSource()== pinchange){
+            setVisible(false);
+            new PinChange(pinnumber).setVisible(true);
+        }else if (ae.getSource()== balanceenquiry){
+            setVisible(false);
+            new BalanceEnquiry(pinnumber).setVisible(true);
+    }else if (ae.getSource()== ministatement){
+            new MiniStatement(pinnumber).setVisible(true);
+    }
     }
     public static void main(String args[]){
         new Transaction("");
